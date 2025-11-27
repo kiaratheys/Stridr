@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stridr — About / Home</title>
+
+  <!-- Google handwriting fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0f3040;           /* deep navy */
+      --cream: #f6ead6;        /* header & text cream */
+      --muted-blue: #7fa3c6;   /* scribble / accents */
+      --accent-red: #a32b2b;   /* red for lookbook & highlights */
+      --soft: #cbdcee;         /* light boxes */
+      --container: 1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Patrick Hand", "Segoe UI", Arial, sans-serif;
+      background:var(--bg);
+      color:var(--cream);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.35;
+    }
+
+    /* page container */
+    .wrap{max-width:var(--container);margin:0 auto;padding:36px 28px;}
+
+    /* NAV */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:6px 0 26px;
+    }
+    .nav-left, .nav-right{display:flex;align-items:center;gap:18px}
+    /* search pill */
+    .search-pill{
+      display:flex;align-items:center;gap:10px;
+      border:2px solid rgba(255,255,255,0.08);
+      padding:8px 14px;border-radius:28px;
+      width:220px;background:transparent;color:var(--cream);
+      font-weight:700;font-size:18px;
+    }
+    .search-pill svg{opacity:0.8}
+
+    /* logo area */
+    .logo{
+      text-align:center;
+      flex:1;
+    }
+    .logo h1{
+      font-family:"Amatic SC", "Patrick Hand", sans-serif;
+      font-size:84px;margin:0 0 6px;letter-spacing:4px;color:var(--cream);
+      text-shadow: 0 2px 0 rgba(0,0,0,0.18);
+    }
+    /* scribble underline */
+    .logo .scribble{
+      display:block;height:8px;width:360px;margin:0 auto;
+      background:
+        linear-gradient(90deg, transparent 0 6px, rgba(127,163,198,0.18) 6px 14px, transparent 14px 100%),
+        linear-gradient(90deg, transparent 0 20px, rgba(127,163,198,0.12) 20px 40px);
+      background-size:360px 8px, 260px 6px;
+      transform: translateY(-6px);
+      border-radius:6px;
+    }
+
+    .nav-right .login{
+      display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;
+      color:var(--cream);
+    }
+    .avatar{
+      width:44px;height:44px;border-radius:50%;background:#b33b3b;display:inline-block;
+      border:3px solid rgba(255,255,255,0.06);
+    }
+
+    /* ABOUT block */
+    .about{
+      text-align:center;padding:36px 12px 28px;
+    }
+    .about h2{
+      font-family:"Amatic SC";font-size:36px;margin:6px 0;color:var(--cream);
+    }
+    .about p.lead{
+      max-width:920px;margin:22px auto 6px;color:var(--cream);font-size:22px;
+      letter-spacing:1px;
+    }
+    .about p.tag{
+      color:var(--muted-blue);font-size:20px;margin-top:18px;
+      letter-spacing:1px;
+    }
+
+    /* nav links under hero */
+    .secondary-nav{display:flex;gap:48px;justify-content:center;padding:10px 0 34px}
+    .secondary-nav a{color:var(--cream);text-decoration:none;font-weight:700;font-size:22px}
+    .secondary-nav a::after{
+      content:"";display:block;height:8px;width:96px;margin-top:8px;background:var(--muted-blue);border-radius:6px;
+    }
+
+    /* GRID area */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr) 360px;
+      gap:28px;
+      align-items:start;
+      padding:12px 0 36px;
+    }
+    /* category tiles left 3 columns */
+    .categories{display:grid;grid-template-columns:repeat(2,1fr);gap:36px;padding:24px}
+    .cat{
+      display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:8px;
+    }
+    .cat .icon{
+      width:120px;height:120px;border-radius:8px;border:6px solid rgba(127,163,198,0.12);
+      display:flex;align-items:center;justify-content:center;color:var(--muted-blue);
+      font-size:56px;
+    }
+    .cat h3{color:var(--accent-red);font-weight:800;margin:0;font-size:22px}
+    .cat p{color:var(--cream);opacity:0.95;margin:0;font-size:14px}
+
+    /* lookbook column */
+    .lookbook{
+      padding:6px;border:8px solid var(--accent-red);background:#fff;border-radius:6px;
+    }
+    .lookbook img{display:block;width:100%;height:auto;border-radius:2px}
+    .lookbook .caption{color:var(--cream);text-align:center;margin-top:10px;font-weight:700}
+
+    /* read more CTA */
+    .readmore{grid-column:1 / -1;text-align:center;padding:18px 0}
+    .readmore a{font-family:"Amatic SC";font-size:40px;color:var(--cream);text-decoration:none}
+
+    /* spotlight section (next area) */
+    .spotlight{
+      display:grid;grid-template-columns: 360px 1fr;gap:36px;align-items:center;padding:40px 0;
+    }
+    .spotlight img{width:100%;border-radius:6px;border:12px solid #f7ecd6;display:block}
+    .spotlight .copy{color:var(--cream);font-size:20px;padding:10px}
+
+    .spotlight .copy h4{font-family:"Amatic SC";font-size:30px;margin:0 0 12px}
+    .spotlight .copy p{margin:12px 0;font-size:18px;line-height:1.6}
+
+    .subscribe-cta{display:flex;flex-direction:column;align-items:center;margin-top:18px}
+    .subscribe-cta .btn{
+      display:inline-block;padding:12px 20px;border-radius:10px;background:transparent;border:3px solid var(--soft);
+      color:var(--cream);font-weight:700;text-decoration:none;margin-top:14px;
+    }
+
+    /* gallery row */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:28px 0}
+    .gallery img{width:100%;height:180px;object-fit:cover;border-radius:6px}
+
+    /* mission block */
+    .mission{padding:24px 0;text-align:center;font-size:18px;color:var(--cream)}
+
+    /* CTA / volunteer */
+    .cta-row{
+      display:flex;justify-content:space-between;align-items:center;gap:18px;padding:28px 0;
+      flex-wrap:wrap;
+    }
+    .socials{display:flex;gap:12px;align-items:center}
+    .socials .box{height:56px;width:56px;border-radius:4px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--bg);font-weight:800}
+    .volunteer{
+      background:var(--muted-blue);padding:16px 24px;border-radius:10px;color:var(--cream);font-weight:800;
+      display:flex;align-items:center;gap:12px;
+    }
+
+    footer{padding:22px 0 60px;color:var(--cream);text-align:center;font-size:15px}
+
+    /* Responsive */
+    @media (max-width:1100px){
+      .grid{grid-template-columns:1fr 360px}
+      .categories{grid-template-columns:1fr}
+      .lookbook{order:3}
+    }
+    @media (max-width:760px){
+      .logo h1{font-size:56px}
+      .grid{grid-template-columns:1fr}
+      .lookbook img{height:300px;object-fit:cover}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .secondary-nav{gap:18px}
+      .search-pill{width:150px;font-size:16px}
+    }
+    @media (max-width:420px){
+      .logo h1{font-size:44px}
+      .search-pill{display:none}
+      .logo .scribble{width:240px}
+      .secondary-nav{flex-wrap:wrap;gap:10px}
+      .gallery img{height:140px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <!-- NAV -->
+    <header>
+      <div class="nav-left">
+        <div class="search-pill" role="search" aria-label="Search">
+          <!-- magnifier icon (svg) -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
+            <path d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" stroke="rgba(246,234,214,0.9)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 21l-4.35-4.35" stroke="rgba(246,234,214,0.9)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>SEARCH</span>
+        </div>
+      </div>
+
+      <div class="logo" aria-hidden="true">
+        <h1>STRIDR</h1>
+        <span class="scribble" aria-hidden="true"></span>
+      </div>
+
+      <div class="nav-right">
+        <div class="login"><span class="avatar" aria-hidden="true"></span> <span>LOG IN!</span></div>
+      </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section class="about" aria-labelledby="about-title">
+      <h2 id="about-title">ABOUT US!</h2>
+      <p class="lead">STRIDR IS WHERE WOMEN'S SPORT TAKES THE SPOTLIGHT.</p>
+      <p class="lead">FROM EXCLUSIVE GEAR AND ATHLETE COLLABS TO FRESH STORIES AND COMMUNITY CONTENT, STRIDR CONNECTS YOU TO THE CULTURE DRIVING THE GAME FORWARD.</p>
+      <p class="tag">CELEBRATE. SUPPORT. STRIDE WITH US.</p>
+    </section>
+
+    <!-- navigation links under hero -->
+    <nav class="secondary-nav" aria-label="Main site links">
+      <a href="#">CONTACT US</a>
+      <a href="#">SHOPPING BAG</a>
+      <a href="#">VOLUNTEER</a>
+      <a href="#">ETHOS</a>
+    </nav>
+
+    <!-- MAIN GRID: categories (left), lookbook (right) -->
+    <div class="grid" role="main">
+
+      <div>
+        <div class="categories" aria-label="Categories">
+          <div class="cat">
+            <div class="icon" aria-hidden="true">📚</div>
+            <h3>SHOP BY SPORT</h3>
+            <p>Browse kits, equipment and fan gear by sport.</p>
+          </div>
+
+          <div class="cat">
+            <div class="icon" aria-hidden="true">🏡</div>
+            <h3>LIFESTYLE</h3>
+            <p>Everyday pieces inspired by women in sport.</p>
+          </div>
+
+          <div class="cat">
+            <div class="icon" aria-hidden="true">✨</div>
+            <h3>NEW IN</h3>
+            <p>Latest drops and limited collaborations.</p>
+          </div>
+
+          <div class="cat">
+            <div class="icon" aria-hidden="true">⭐</div>
+            <h3>STRIDR EXCLUSIVE</h3>
+            <p>Partner collabs and exclusive athlete gear.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lookbook column (uses one of your uploaded images) -->
+      <aside class="lookbook" aria-label="Lookbook">
+        <!-- Replace with high-res image export from Canva if desired -->
+        <img src="/mnt/data/Screenshot 2025-11-27 at 15.03.44.png" alt="Lookbook photo">
+        <div class="caption">SHOP INSPIRED BY THE TEAM! CLICK FOR MORE</div>
+      </aside>
+
+      <!-- Read more CTA full width -->
+      <div class="readmore">
+        <a href="#">READ MORE!</a>
+      </div>
+
+    </div>
+
+    <!-- Spotlight section -->
+    <section class="spotlight" aria-labelledby="spotlight-title">
+      <img src="/mnt/data/Screenshot 2025-11-27 at 15.04.05.png" alt="Athlete spotlight image">
+      <div class="copy">
+        <h4 id="spotlight-title">Zara "Blaze" Okoro — Athlete Spotlight</h4>
+        <p>Zara’s explosive speed and fearless style have redefined what dominance looks like on the track. Off it, she's igniting a global movement for visibility and voice in women's athletics. Read more...</p>
+        <p style="font-style:italic;margin-top:8px">— Written by Kiara, a Stridr reader</p>
+
+        <div class="subscribe-cta">
+          <p style="max-width:560px;text-align:center;color:var(--cream)">Join Stridr+ and step inside the game. Get exclusive stories, athlete insights, and the power to share your own voice with a global community of women's sport fans.</p>
+          <a class="btn" href="#" aria-label="Subscribe">SUBSCRIBE</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery row -->
+    <section>
+      <div class="gallery" aria-label="Community gallery">
+        <img src="/mnt/data/Screenshot 2025-11-27 at 15.04.18.png" alt="community photo 1">
+        <img src="/mnt/data/Screenshot 2025-11-27 at 15.04.30.png" alt="community photo 2">
+        <img src="/mnt/data/Screenshot 2025-11-27 at 15.04.05.png" alt="community photo 3 (repeat)">
+        <img src="/mnt/data/Screenshot 2025-11-27 at 15.03.44.png" alt="community photo 4 (repeat)">
+      </div>
+    </section>
+
+    <div class="mission">
+      <p>EVERY PURCHASE, POST, AND PAGEVIEW ON STRIDR FUELS SOMETHING BIGGER. WE DONATE A PERCENTAGE OF PROFITS TO RISEHER — FUNDING GIRLS' ACCESS TO SPORT, COACHING, AND SAFE PLAY SPACES.</p>
+    </div>
+
+    <div class="cta-row" role="region" aria-label="Community and volunteer">
+      <div>
+        <h3 style="font-family:'Amatic SC';font-size:24px;margin:0 0 12px;color:var(--cream)">JOIN OUR COMMUNITY!</h3>
+        <div class="socials" aria-hidden="true">
+          <div class="box">f</div>
+          <div class="box">X</div>
+          <div class="box">ig</div>
+          <div class="box">wa</div>
+          <div class="box">@</div>
+        </div>
+      </div>
+
+      <div style="margin-left:auto">
+        <div class="volunteer" role="button" tabindex="0" aria-label="Volunteer email">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="opacity:0.95">
+            <path d="M12 21s-6-4-9-7a6 6 0 0 1 9-9 6 6 0 0 1 9 9c-3 3-9 7-9 7z" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div style="font-size:18px">VOLUNTEER@STRIDR.COM</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>© Stridr — Women’s Sport & Culture • Subscribe, Share, Read • Every stride helps another girl take hers.</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
